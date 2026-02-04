@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Product Filter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    select {
+      padding: 8px 12px;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .price {
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 20px;
+      color: white;
+    }
+
+    .electronics {
+      background: #2563eb;
+    }
+
+    .clothing {
+      background: #60a5fa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Product Filter</h1>
+
+  <label for="filter">Filter by: </label>
+  <select id="filter">
+    <option value="all">All Products</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+  </select>
+
+  <div class="grid" id="productGrid"></div>
+
+  <script>
+    const products = [
+      { name: "Wireless Headphones", price: 129.99, category: "electronics" },
+      { name: "Cotton T-Shirt", price: 24.99, category: "clothing" },
+      { name: "Bluetooth Speaker", price: 89.99, category: "electronics" },
+      { name: "Denim Jeans", price: 59.99, category: "clothing" }
+    ];
+
+    const filterSelect = document.getElementById("filter");
+    const productGrid = document.getElementById("productGrid");
+
+    function displayProducts(filterValue) {
+      productGrid.innerHTML = "";
+
+      const filtered =
+        filterValue === "all"
+          ? products
+          : products.filter(p => p.category === filterValue);
+
+      filtered.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <h3>${product.name}</h3>
+          <div class="price">$${product.price}</div>
+          <span class="tag ${product.category}">
+            ${product.category}
+          </span>
+        `;
+
+        productGrid.appendChild(card);
+      });
+    }
+
+    filterSelect.addEventListener("change", function () {
+      displayProducts(this.value);
+    });
+
+    // Load all products initially
+    displayProducts("all");
+  </script>
+
+</body>
+</html>
